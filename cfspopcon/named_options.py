@@ -68,6 +68,7 @@ class LambdaQScaling(Enum):
     EichRegression15 = auto()
 
 
+# The ConfinementPowerScaling enum will also be removed.
 class ConfinementPowerScaling(Enum):
     """Options for which confinement threshold power scaling to use."""
 
