@@ -50,7 +50,7 @@ def calc_impurity_radiated_power_post_and_jensen(
     Returns:
          [MW] Estimated radiation power due to this impurity
     """
-    impurity_Z = impurity_species.value
+    impurity_Z = impurity_species.atomic_number
 
     zimp = np.array([2, 4, 5, 6, 8, 18, 22, 26, 28, 42, 74])
 

@@ -39,6 +39,39 @@ class AtomicSpecies(Enum):
     Xenon = auto()
     Tungsten = auto()
 
+    @property
+    def atomic_number(self) -> int:  # noqa: PLR0911, PLR0912
+        """Nuclear charge Z."""
+        match self:
+            case AtomicSpecies.Hydrogen | AtomicSpecies.Deuterium | AtomicSpecies.Tritium:
+                return 1
+            case AtomicSpecies.Helium:
+                return 2
+            case AtomicSpecies.Lithium:
+                return 3
+            case AtomicSpecies.Beryllium:
+                return 4
+            case AtomicSpecies.Boron:
+                return 5
+            case AtomicSpecies.Carbon:
+                return 6
+            case AtomicSpecies.Nitrogen:
+                return 7
+            case AtomicSpecies.Oxygen:
+                return 8
+            case AtomicSpecies.Neon:
+                return 10
+            case AtomicSpecies.Argon:
+                return 18
+            case AtomicSpecies.Krypton:
+                return 36
+            case AtomicSpecies.Xenon:
+                return 54
+            case AtomicSpecies.Tungsten:
+                return 74
+            case _:
+                raise ValueError(f"No atomic number defined for {self.name}")
+
     def __lt__(self, other: "AtomicSpecies") -> bool:
         """Implements '<' to allow sorting."""
         return self.value < other.value
