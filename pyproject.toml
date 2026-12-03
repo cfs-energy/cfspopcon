@@ -30,7 +30,7 @@ numpy = "^2.4.4"
 scipy = "^1.17.1"
 pandas = "^3.0.2"
 xarray = ">=2026.2.0"
-pint = "^0.25.3"
+pint = ">=0.25.3,<0.27.0"
 pint-xarray = "^0.6.1"
 pyyaml = "^6.0.3"
 click = "^8.3.2"
@@ -51,7 +51,7 @@ mypy = "^2.1.0"
 scipy-stubs = "^1.15.3.0"
 ipdb = "^0.13.13"
 nbmake = "^1.5"
-ruff = "^0.15.10"
+ruff = ">=0.15.10,<0.18.0"
 
 # Documentation
 sphinx = "^9.1.0"
@@ -99,6 +99,7 @@ select = [
 ignore = [
     "E501",    # Line length handled by formatter
     "PLR0913", # Allow more arguments in scientific functions
+    "PLR0917", # Allow more positional arguments in scientific functions
     "PLR2004", # Magic values are common in physics constants
     "C408",    # Allow dict() calls
     "ISC001",  # Recommended ignore for ruff formatter

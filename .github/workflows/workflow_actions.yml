@@ -32,13 +32,13 @@ jobs:
     outputs:
       cache-key: ${{ steps.radas-key.outputs.key }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Poetry
         run: pipx install "poetry>=2,<3"
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: 'poetry'
@@ -71,7 +71,7 @@ jobs:
 
       - name: Cache radas results
         id: radas-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ./radas_dir
           key: ${{ steps.radas-key.outputs.key }}
@@ -100,13 +100,13 @@ jobs:
         python-version: ['3.12', '3.13', '3.14']
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Poetry
         run: pipx install "poetry>=2,<3"
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'poetry'
@@ -115,7 +115,7 @@ jobs:
         run: poetry install
 
       - name: Restore radas data
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         id: radas-restore
         with:
           path: ./radas_dir
@@ -162,13 +162,13 @@ jobs:
     name: Lint (pre-commit)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Poetry
         run: pipx install "poetry>=2,<3"
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: 'poetry'
@@ -188,7 +188,7 @@ jobs:
     name: Documentation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
@@ -199,7 +199,7 @@ jobs:
         run: pipx install "poetry>=2,<3"
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: 'poetry'
@@ -220,7 +220,7 @@ jobs:
     needs: [test, lint, docs]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Poetry
         run: pipx install "poetry>=2,<3"
