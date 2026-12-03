@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed
+
+- **Impurity radiated power**: the Mavrin 2018 coronal fit evaluates \(L_z(T_e)\) and multiplies by \(n_e^2\). The Mavrin 2017 non-coronal fit takes temperature in eV and density in m\(^{-3}\). Analytic radiation selects the species by nuclear charge, so hydrogen, deuterium, and tritium can share \(Z = 1\).
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed

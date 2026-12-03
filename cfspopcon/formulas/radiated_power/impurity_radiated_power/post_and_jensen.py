@@ -50,7 +50,7 @@ def calc_impurity_radiated_power_post_and_jensen(
     Returns:
          [MW] Estimated radiation power due to this impurity
     """
-    impurity_Z = impurity_species.value
+    impurity_Z = impurity_species.atomic_number
 
     zimp = np.array([2, 4, 5, 6, 8, 18, 22, 26, 28, 42, 74])
 
@@ -145,8 +145,17 @@ def calc_impurity_radiated_power_post_and_jensen(
     Tlog = np.log10(electron_temp_profile)
     log10_Lz = np.zeros(electron_temp_profile.size)
 
+    # Intervals are half-open, except the last one. Clamping onto 100 keV would
+    # otherwise match no bin, leaving log10_Lz at 0 and L_z at 1e-13 W m^3.
+    last_bin = len(radc) - 1
     for i in range(len(radc)):
-        it = np.nonzero((electron_temp_profile >= temperature_bin_borders[i]) & (electron_temp_profile < temperature_bin_borders[i + 1]))[0]
+        in_bin = electron_temp_profile >= temperature_bin_borders[i]
+        upper = temperature_bin_borders[i + 1]
+        if i == last_bin:
+            in_bin &= electron_temp_profile <= upper
+        else:
+            in_bin &= electron_temp_profile < upper
+        it = np.nonzero(in_bin)[0]
         if it.size > 0:
             log10_Lz[it] = polyval(Tlog[it], radc[i, :, iz])
 

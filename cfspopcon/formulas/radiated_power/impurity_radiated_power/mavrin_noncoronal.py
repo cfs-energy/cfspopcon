@@ -17,8 +17,8 @@ from ...geometry.volume_integral import integrate_profile_over_volume
     return_units=dict(radiated_power=ureg.MW),
     input_units=dict(
         rho=ureg.dimensionless,
-        electron_temp_profile=ureg.keV,
-        electron_density_profile=ureg.n19,
+        electron_temp_profile=ureg.eV,
+        electron_density_profile=ureg.m**-3,
         impurity_residence_time=ureg.s,
         impurity_concentration=ureg.dimensionless,
         impurity_species=None,
@@ -26,7 +26,7 @@ from ...geometry.volume_integral import integrate_profile_over_volume
     ),
     input_core_dims=[("dim_rho",), ("dim_rho",), ("dim_rho",), (), (), (), ()],
 )
-def calc_impurity_radiated_power_mavrin_noncoronal(  # noqa: PLR0912
+def calc_impurity_radiated_power_mavrin_noncoronal(  # noqa: PLR0912, PLR0915
     rho: NDArray[float64],
     electron_temp_profile: NDArray[float64],
     electron_density_profile: NDArray[float64],
@@ -43,8 +43,8 @@ def calc_impurity_radiated_power_mavrin_noncoronal(  # noqa: PLR0912
 
     Args:
         rho: [~] :term:`glossary link<rho>`
-        electron_temp_profile: [keV] :term:`glossary link<electron_temp_profile>`
-        electron_density_profile: [1e19 m^-3] :term:`glossary link<electron_density_profile>`
+        electron_temp_profile: [eV] :term:`glossary link<electron_temp_profile>`
+        electron_density_profile: [m^-3] :term:`glossary link<electron_density_profile>`
         impurity_residence_time: [s] :term:`glossary link<impurity_residence_time>`
         impurity_concentration: [~] :term:`glossary link<impurity_concentration>`
         impurity_species: [] :term:`glossary link<impurity_species>`
@@ -53,7 +53,7 @@ def calc_impurity_radiated_power_mavrin_noncoronal(  # noqa: PLR0912
     Returns:
          [MW] Estimated radiation power due to this impurity
     """
-    impurity_Z = impurity_species.value
+    impurity_Z = impurity_species.atomic_number
 
     # He, Li, Be, C, N, O, Ne, Ar
     zimp = np.array([2, 3, 4, 6, 7, 8, 10, 18])
@@ -213,18 +213,22 @@ def calc_impurity_radiated_power_mavrin_noncoronal(  # noqa: PLR0912
     electron_temp_profile = np.maximum(electron_temp_profile, temperature_bin_borders[0])
     electron_temp_profile = np.minimum(electron_temp_profile, temperature_bin_borders[-1])
 
-    # solve for radiated power
-    ne_tau_i_per_m3 = electron_density_profile * impurity_residence_time
-
+    # The fit uses log10(T_e in eV) and log10(n_e tau / 1e19 m^-3 s).
+    # n_e = 0 radiates nothing. Skip the product: 0 * inf residence time is NaN.
+    density_is_zero = np.equal(electron_density_profile, 0.0)
+    ne_tau_per_m3 = np.ones_like(electron_density_profile)
+    ne_tau_per_m3[~density_is_zero] = electron_density_profile[~density_is_zero] * impurity_residence_time
     X_vals = np.log10(electron_temp_profile)
-    Y_vals = np.log10(ne_tau_i_per_m3 / 1e19)
-    if np.any(Y_vals > 0.0):  # pragma: no cover
-        warnings.warn("Warning: treating points with ne_tau_i_per_m3 > 1e19 m^-3 s as coronal.", stacklevel=3)
+    Y_vals = np.log10(ne_tau_per_m3 / 1e19)
+    if np.any(ne_tau_per_m3 > 1e19):  # pragma: no cover
+        warnings.warn("Warning: treating points with ne_tau > 1e19 m^-3 s as coronal.", stacklevel=3)
     Y_vals = np.minimum(Y_vals, 0.0)
 
     log10_Lz = np.zeros(electron_temp_profile.size)
 
     for i, Te_test in enumerate(electron_temp_profile):
+        if density_is_zero[i]:
+            continue
         X, Y = X_vals[i], Y_vals[i]
 
         for j in range(temperature_bin_borders.size - 1):
@@ -243,11 +247,12 @@ def calc_impurity_radiated_power_mavrin_noncoronal(  # noqa: PLR0912
                     + radc[8, j] * X * Y**2
                     + radc[9, j] * Y**3
                 )
-                continue
+                break
 
     radrate = 10.0**log10_Lz
 
-    qRad = radrate * electron_density_profile * electron_density_profile * impurity_concentration  # W / (m^3 s)
+    qRad = radrate * electron_density_profile * electron_density_profile * impurity_concentration  # W / m^3
+    qRad[density_is_zero] = 0.0
     radiated_power = integrate_profile_over_volume.unitless_func(qRad, rho, plasma_volume)  # [W]
 
     return float(radiated_power) / 1e6  # MW
