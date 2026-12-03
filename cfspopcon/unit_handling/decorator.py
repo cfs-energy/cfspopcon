@@ -73,6 +73,17 @@ def wraps_ufunc(  # noqa: PLR0915
         else:
             output_core_dims = ((),)
 
+    if output_sizes is not None:
+        warnings.warn(
+            "output_sizes should be given in dask_gufunc_kwargs. It will be removed as a direct argument in a future version.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+    dask_gufunc_kwargs = {
+        **({"output_sizes": output_sizes} if output_sizes is not None else {}),
+        **(dask_gufunc_kwargs or {}),
+    } or None
+
     ufunc_kwargs: dict[str, Any] = dict(
         input_core_dims=input_core_dims,
         output_core_dims=output_core_dims,
@@ -83,7 +94,6 @@ def wraps_ufunc(  # noqa: PLR0915
         keep_attrs=keep_attrs,
         dask=dask,
         output_dtypes=output_dtypes,
-        output_sizes=output_sizes,
         dask_gufunc_kwargs=dask_gufunc_kwargs,
     )
 
