@@ -99,6 +99,7 @@ select = [
 ignore = [
     "E501",    # Line length handled by formatter
     "PLR0913", # Allow more arguments in scientific functions
+    "PLR0917", # Allow more positional arguments in scientific functions
     "PLR2004", # Magic values are common in physics constants
     "C408",    # Allow dict() calls
     "ISC001",  # Recommended ignore for ruff formatter

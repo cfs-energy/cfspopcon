@@ -320,7 +320,7 @@ def _make_new_sig(
     ret_types = tuple(xr.DataArray if units_list[i] is not None else old_types[i] for i in range(len(units_list)))
 
     if len(ret_types) == 0:
-        new_ret_ann: type | None | GenericAlias = None
+        new_ret_ann: type | GenericAlias | None = None
     elif len(ret_types) == 1:
         new_ret_ann = ret_types[0]
     else:
