@@ -62,9 +62,6 @@ Physics Glossary
   change_in_zeff
     Change in the effective charge, resolved per impurity species.
 
-  confinement_power_scaling
-    A :class:`~cfspopcon.named_options.ConfinementPowerScaling` indicating which confinement mode power-threshold scaling to use.
-
   confinement_threshold_scalar
     Scalar value applied to the confinement threshold (:math:`P_{LH}` or :math:`P_{LI}`), used to study the effect of increasing or decreasing the threshold.
 
@@ -268,6 +265,9 @@ Physics Glossary
   lengyel_overestimation_factor
     A constant calibration factor applied to the impurity concentration calculated by the Lengyel model such that its value approximately matches the value calculated by higher fidelity modelling such as SOLPS.
 
+  LH_use_vertical_target_scaling
+    Select the vertical-target L-H threshold from :cite:`delabie_lh_threshold_2026`. The default is false, which uses the horizontal-target factor of 1. Vertical-target factors are 1.93 (:math:`B_t`), 1.81 (:math:`B_t` and :math:`S`), 1.73 (:math:`B_t` and :math:`I_p`), 1.67 (:math:`B_{pol}`), and 2.17 (:math:`P_{sep}`).
+
   loop_voltage
     inductive loop voltage
 
@@ -292,6 +292,9 @@ Physics Glossary
 
   minimum_core_radiated_fraction
     Minimum fraction of :math:`P_{in}` which should be radiated from the confined region, below which we will inject an additional core radiator to increase the radiated power up to this value.
+
+  minimum_electron_density_for_LH
+    Electron density at which the L-H threshold power is minimum, from equation 3 of :cite:`Ryter_2014`.
 
   minor_radius
     Horizontal minor radius of the plasma :math:`(R_{max,LCFS}-R_{min,LCFS})/2`

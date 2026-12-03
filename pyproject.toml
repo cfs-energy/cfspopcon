@@ -78,6 +78,8 @@ filterwarnings = [
   "ignore:numpy.ndarray size changed:RuntimeWarning",
   # netCDF4 1.7.4 sets `.shape` on arrays internally, which NumPy 2.5 deprecated.
   "ignore:Setting the shape on a NumPy array has been deprecated:DeprecationWarning",
+  "ignore:calc_LH_transition_threshold_power is deprecated:DeprecationWarning",
+  "ignore:calc_LI_transition_threshold_power is deprecated:DeprecationWarning",
 ]
 
 [tool.mypy]

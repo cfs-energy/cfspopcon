@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added
+
+- **TC-26 L-H threshold scalings** from Delabie et al., Nucl. Fusion 66 (2026) 036016. The Martin 2008 scaling, including the Ryter low-density branch, is `calc_LH_transition_threshold_power_itpa08`. `calc_LH_transition_threshold_power` still calls it and raises a `DeprecationWarning`. The Ryter minimum density is `calc_minimum_electron_density_for_LH`. The TC-26 fits are separate algorithms (`calc_LH_transition_threshold_power_tc26_Bt`, `_Bt_S`, `_Bt_Ip`, `_Bpol`, and `_Psep`), each using the horizontal-target factor of 1 unless `LH_use_vertical_target_scaling` is true (default false). The Psep algorithm returns separatrix power after core radiation is subtracted, not loss power.
+- **I-mode threshold algorithms** replace the `confinement_power_scaling` switch. `calc_LI_transition_threshold_power_aug`, `calc_LI_transition_threshold_power_hubbard_nf17`, and `calc_LI_transition_threshold_power_hubbard_nf12` are the three scalings. `calc_LI_transition_threshold_power` calls the Hubbard 2017 scaling, which was the previous default, and raises a `DeprecationWarning`.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed
