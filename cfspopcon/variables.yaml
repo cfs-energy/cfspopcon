@@ -394,8 +394,9 @@ LH_use_vertical_target_scaling:
   default_units: null
   description:
   - Select the vertical-target L-H threshold from :cite:`delabie_lh_threshold_2026`.
-    The default is false, which uses the horizontal-target factor of 1. Vertical-target factors are
-    1.93 (:math:`B_t`), 1.81 (:math:`B_t` and :math:`S`), 1.73 (:math:`B_t` and :math:`I_p`), 1.67 (:math:`B_{pol}`), and 2.17 (:math:`P_{sep}`).
+    The default is false, which uses the horizontal-target factor of 1. Vertical-target
+    factors are 1.93 (:math:`B_t`), 1.81 (:math:`B_t` and :math:`S`), 1.73 (:math:`B_t`
+    and :math:`I_p`), 1.67 (:math:`B_{pol}`), and 2.17 (:math:`P_{sep}`).
 loop_voltage:
   default_units: volt
   description:
@@ -437,7 +438,8 @@ minimum_core_radiated_fraction:
 minimum_electron_density_for_LH:
   default_units: _1e19_per_cubic_metre
   description:
-  - Electron density at which the L-H threshold power is minimum, from equation 3 of :cite:`Ryter_2014`.
+  - Electron density at which the L-H threshold power is minimum, from equation 3
+    of :cite:`Ryter_2014`.
 minor_radius:
   default_units: meter
   description:
