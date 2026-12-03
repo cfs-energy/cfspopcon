@@ -89,13 +89,13 @@ def test_mavrin_coronal_upper_edge_uses_the_polynomial_at_100_keV():
 # Agreement checks against Radas. Tungsten is omitted: the Mavrin 2018 polynomial
 # and the shipped Radas curve differ by about a factor of two, and that offset is unresolved.
 _CORONAL_SPECIES_AGAINST_RADAS = [
-    (AtomicSpecies.Helium, 0.04),
-    (AtomicSpecies.Lithium, 0.04),
-    (AtomicSpecies.Beryllium, 0.04),
-    (AtomicSpecies.Carbon, 0.04),
-    (AtomicSpecies.Nitrogen, 0.04),
-    (AtomicSpecies.Oxygen, 0.04),
-    (AtomicSpecies.Neon, 0.04),
+    (AtomicSpecies.Helium, 0.015),
+    (AtomicSpecies.Lithium, 0.01),
+    (AtomicSpecies.Beryllium, 0.01),
+    (AtomicSpecies.Carbon, 0.01),
+    (AtomicSpecies.Nitrogen, 0.005),
+    (AtomicSpecies.Oxygen, 0.015),
+    (AtomicSpecies.Neon, 0.005),
     (AtomicSpecies.Argon, 0.04),
     (AtomicSpecies.Krypton, 0.04),
     (AtomicSpecies.Xenon, 0.04),
@@ -178,7 +178,7 @@ def test_mavrin_noncoronal_matches_radas(species, electron_temp, atomic_data):
         electron_temp=electron_temp * ureg.keV,
         allow_extrap=False,
     )
-    assert mavrin_lz == pytest.approx(magnitude(radas_lz.to(ureg.W * ureg.m**3)), rel=0.05)
+    assert mavrin_lz == pytest.approx(magnitude(radas_lz.to(ureg.W * ureg.m**3)), rel=0.03)
 
 
 def test_post_and_jensen_selects_the_named_species():
@@ -196,11 +196,11 @@ def test_post_and_jensen_selects_the_named_species():
 # by more than the low-Z species. Tungsten's difference is the largest, so it is omitted.
 _POST_JENSEN_SPECIES_AGAINST_RADAS = [
     (AtomicSpecies.Helium, 0.15),
-    (AtomicSpecies.Beryllium, 0.05),
+    (AtomicSpecies.Beryllium, 0.04),
     (AtomicSpecies.Boron, 0.5),
-    (AtomicSpecies.Carbon, 0.1),
+    (AtomicSpecies.Carbon, 0.08),
     (AtomicSpecies.Oxygen, 0.12),
-    (AtomicSpecies.Argon, 0.3),
+    (AtomicSpecies.Argon, 0.28),
 ]
 
 
