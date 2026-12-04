@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
 - **radas `1!2.0.2`**: require the current radas release.
+- **Point JSON files**: values are still rounded to 6 significant figures (7 when 6 figures would drop the fractional part), then written with ordinary JSON numbers. `25.0000` is now `25.0`.
 
 ## 9.0.2 - 2026-11-24
 
