@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Quantity strings in case files**: a case value, including a `read_case` string override, may be a magnitude in the variable's default units, a quantity string or fraction such as `1.85 m` or `4/3`, or a number on a variable whose default units are null. Grid `min` and `max` use the same rules and stay plain magnitudes until units are attached. `set_default_units` is unchanged, so reloading a NetCDF file still treats stored values as magnitudes.
 - `scalar_in_units` in `cfspopcon.unit_handling`, which converts a size-1 quantity to a float in the given units.
 - Pull request template and `CODEOWNERS`. Dependabot no longer ignores `ty`, now that it is past 0.x.
 - A pre-commit hook rejecting AI-attribution trailers in commit messages.
