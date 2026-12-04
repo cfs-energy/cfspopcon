@@ -131,12 +131,20 @@ def _rounded_float_repr(x: float) -> str:
     return f"{x:#.7g}" if formatted.endswith(".") else formatted
 
 
-class _RoundingFloat(float):
-    """A modified version of the 'float' built-in, with a modified __repr__.
+class _JSONFloatMeta(type):
+    """Make ``isinstance(value, float)`` true for builtin floats."""
 
-    This is needed because `iterencode` directly uses `float.__repr__` in `floatstr`.
+    def __instancecheck__(cls, instance: object) -> bool:
+        """Return whether ``instance`` is a builtin float."""
+        return float.__instancecheck__(instance)
 
-    From: https://stackoverflow.com/questions/54370322/how-to-limit-the-number-of-float-digits-jsonencoder-produces
+
+class _JSONFloat(metaclass=_JSONFloatMeta):
+    """Stand-in for the ``float`` name inside ``json.encoder``.
+
+    ``floatstr`` calls ``float.__repr__``. A real subclass fails
+    ``isinstance`` for builtin floats on Python 3.15, where the encoder reads
+    that name at runtime instead of capturing the builtin at import.
     """
 
     __repr__ = staticmethod(_rounded_float_repr)  # type:ignore[assignment,unused-ignore]
@@ -149,7 +157,7 @@ class _ModifyJSONFloatRepr:
         """Change the float representation to fixed precision on entry."""
         self.c_make_encoder = json.encoder.c_make_encoder  # type:ignore[attr-defined]
         json.encoder.c_make_encoder = None  # type:ignore[attr-defined]
-        json.encoder.float = _RoundingFloat  # type:ignore[attr-defined]
+        json.encoder.float = _JSONFloat  # type:ignore[attr-defined]
         return self
 
     def __exit__(self, *args: Any) -> None:
