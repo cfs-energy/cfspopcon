@@ -11,6 +11,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Physics",
 ]
@@ -25,7 +27,7 @@ popcon_algorithms = 'cfspopcon.cli:write_algorithms_yaml'
 python = ">=3.12"
 
 # Synchronized with radas to ensure environment consistency
-radas = "^1!2.0.1"
+radas = "^1!2.0.2"
 numpy = "^2.4.4"
 scipy = "^1.17.1"
 pandas = "^3.0.2"

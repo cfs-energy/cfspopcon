@@ -11,10 +11,6 @@ updates:
         update-types:
           - minor
           - patch
-    ignore:
-      # ty is a beta type checker whose diagnostics change between 0.0.x releases.
-      # Its version is pinned in pyproject.toml; bump it by hand, after checking `ty check`.
-      - dependency-name: "ty"
   - package-ecosystem: github-actions
     directory: /
     schedule:

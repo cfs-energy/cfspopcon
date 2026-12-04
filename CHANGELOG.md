@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
+- **radas `1!2.0.2`**: require the current radas release.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed
