@@ -12,9 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **CI**: the radas calculation runs on every CI run. Only the downloaded OpenADAS files (`radas_dir/data_files`) are cached, keyed on `radas_config.yaml`; the radas output is never stored, and each test job regenerates it. The `force_radas_rebuild` workflow input is removed.
 - **CI**: workflows run with read-only token permissions by default, a dependency-review job runs on pull requests, and a weekly scheduled run re-resolves dependencies within the `pyproject.toml` ranges before testing.
 - **Type checking**: `ty` 1.x replaces `mypy` as a blocking pre-commit and CI check. ruff now also enforces a complexity limit (`C901`, `max-complexity = 15`).
-- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
 - **Coverage floor**: enforced in CI only (`--cov-fail-under=84`), rather than in `pyproject.toml`.
-- `pint` is declared as `>=0.25.3`, matching radas.
+- `pint` is declared as `>=0.25.3,<0.27.0`.
 - `magnitude`, `magnitude_in_units` and `dimensionless_magnitude` are typed with overloads (DataArray in, DataArray out), so they type-check without suppressions. Behaviour is unchanged.
 - `handle_deprecated_arguments` raises a `TypeError` (previously an `AttributeError`) when deprecated profile-form inputs are combined with a plain `Algorithm`.
 
@@ -26,6 +25,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Pull request template, `CODEOWNERS` and Dependabot configuration.
 - A pre-commit hook rejecting AI-attribution trailers in commit messages.
+
+## 9.0.3 - 2026-12-04
+
+### Changed
+
+- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
+- **radas `1!2.0.2`**: require the current radas release.
 
 ## 9.0.2 - 2026-11-24
 

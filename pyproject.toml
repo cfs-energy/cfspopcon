@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "cfspopcon"
-version = "9.0.2"
+version = "9.0.3"
 description = "Empirically-derived scoping of tokamak operational space."
 authors = ["Commonwealth Fusion Systems"]
 readme = "README.md"
@@ -32,7 +32,7 @@ numpy = "^2.4.4"
 scipy = "^1.17.1"
 pandas = "^3.0.2"
 xarray = ">=2026.2.0"
-pint = ">=0.25.3"
+pint = ">=0.25.3,<0.27.0"
 pint-xarray = "^0.6.1"
 pyyaml = "^6.0.3"
 click = "^8.3.2"
