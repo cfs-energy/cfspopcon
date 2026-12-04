@@ -26,7 +26,6 @@ repos:
         files: '^cfspopcon/'
 -   repo: local
     hooks:
-      # ty is pinned in pyproject.toml, since its diagnostics change between releases.
       - id: ty
         name: ty check
         entry: poetry run ty check

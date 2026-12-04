@@ -135,7 +135,6 @@ Type Checking
 ---------------
 
 We use `ty <https://docs.astral.sh/ty/>`_ for static type checking, configured in :code:`pyproject.toml`.
-It is pinned to a specific version, since its diagnostics change between releases.
 It also runs as a pre-commit hook, or you can run it directly:
 
 .. code::
