@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 9.0.3 - 2026-12-04
+
 ### Changed
 
 - **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
