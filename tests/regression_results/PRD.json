@@ -3,7 +3,7 @@
     "coords": {
         "dim_average_electron_density": {
             "attrs": {},
-            "data": 25.0000,
+            "data": 25.0,
             "dims": []
         },
         "dim_average_electron_temp": {
@@ -14,13 +14,13 @@
         "dim_rho": {
             "attrs": {},
             "data": [
-                0.00000,
+                0.0,
                 0.0203666,
                 0.0407332,
                 0.0610998,
                 0.0814664,
                 0.101833,
-                0.122200,
+                0.1222,
                 0.142566,
                 0.162933,
                 0.183299,
@@ -58,10 +58,10 @@
                 0.835031,
                 0.855397,
                 0.875764,
-                0.896130,
+                0.89613,
                 0.916497,
                 0.936864,
-                0.957230,
+                0.95723,
                 0.977597,
                 0.997963
             ],
@@ -95,7 +95,7 @@
             "attrs": {
                 "units": "tesla"
             },
-            "data": 9.32650,
+            "data": 9.3265,
             "dims": []
         },
         "PB_over_R": {
@@ -137,7 +137,7 @@
             "attrs": {
                 "units": "megawatt"
             },
-            "data": 7.88660,
+            "data": 7.8866,
             "dims": []
         },
         "P_external": {
@@ -186,7 +186,7 @@
             "attrs": {
                 "units": "megawatt"
             },
-            "data": 0.00000,
+            "data": 0.0,
             "dims": []
         },
         "Q": {
@@ -212,14 +212,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.75000,
+            "data": 1.75,
             "dims": []
         },
         "average_electron_density": {
             "attrs": {
                 "units": "_1e19_per_cubic_metre"
             },
-            "data": 25.0000,
+            "data": 25.0,
             "dims": []
         },
         "average_electron_temp": {
@@ -240,7 +240,7 @@
             "attrs": {
                 "units": "unified_atomic_mass_unit"
             },
-            "data": 2.50000,
+            "data": 2.5,
             "dims": []
         },
         "average_ion_temp": {
@@ -289,7 +289,7 @@
             "attrs": {
                 "units": "weber"
             },
-            "data": 0.128400,
+            "data": 0.1284,
             "dims": []
         },
         "change_in_dilution": {
@@ -297,10 +297,10 @@
                 "units": "dimensionless"
             },
             "data": [
-                0.120000,
+                0.12,
                 0.0247983,
                 NaN,
-                0.00000,
+                0.0,
                 0.000875672
             ],
             "dims": [
@@ -312,10 +312,10 @@
                 "units": "dimensionless"
             },
             "data": [
-                0.120000,
+                0.12,
                 0.173575,
                 NaN,
-                0.00000,
+                0.0,
                 0.0502444
             ],
             "dims": [
@@ -326,14 +326,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.00000,
+            "data": 1.0,
             "dims": []
         },
         "confinement_time_scalar": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.00000,
+            "data": 1.0,
             "dims": []
         },
         "core_impurity_species": {
@@ -373,7 +373,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.0746028,
+            "data": 0.0746029,
             "dims": []
         },
         "edge_impurity_concentration_in_core": {
@@ -387,7 +387,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 5.00000,
+            "data": 5.0,
             "dims": []
         },
         "edge_impurity_species": {
@@ -406,7 +406,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.600000,
+            "data": 0.6,
             "dims": []
         },
         "electron_density_peaking": {
@@ -420,7 +420,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": -0.100000,
+            "data": -0.1,
             "dims": []
         },
         "electron_density_profile": {
@@ -436,17 +436,17 @@
                 37.1793,
                 37.0219,
                 36.8366,
-                36.6240,
+                36.624,
                 36.3846,
                 36.1188,
                 35.8273,
                 35.5107,
                 35.1698,
                 34.8053,
-                34.4180,
+                34.418,
                 34.0087,
                 33.5784,
-                33.1280,
+                33.128,
                 32.6584,
                 32.1706,
                 31.6656,
@@ -461,7 +461,7 @@
                 26.7478,
                 26.2296,
                 25.7214,
-                25.2230,
+                25.223,
                 24.7343,
                 24.2551,
                 23.7851,
@@ -488,7 +488,7 @@
                 "units": "kiloelectron_volt"
             },
             "data": [
-                22.8170,
+                22.817,
                 22.7941,
                 22.7255,
                 22.6117,
@@ -507,21 +507,21 @@
                 17.6447,
                 17.0696,
                 16.4801,
-                15.8790,
+                15.879,
                 15.2692,
                 14.6533,
-                14.0340,
-                13.4140,
+                14.034,
+                13.414,
                 12.7956,
                 12.1828,
-                11.5780,
+                11.578,
                 11.0032,
-                10.4570,
+                10.457,
                 9.93791,
                 9.44457,
                 8.97573,
                 8.53015,
-                8.10670,
+                8.1067,
                 7.70427,
                 7.32181,
                 6.95834,
@@ -530,8 +530,8 @@
                 5.97266,
                 5.67616,
                 5.39439,
-                5.12660,
-                4.87210,
+                5.1266,
+                4.8721,
                 4.63024,
                 4.40039,
                 4.18194,
@@ -554,14 +554,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.02500,
+            "data": 1.025,
             "dims": []
         },
         "elongation_ratio_sep_to_areal": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.12500,
+            "data": 1.125,
             "dims": []
         },
         "energy_confinement_scaling": {
@@ -615,14 +615,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.600000,
+            "data": 0.6,
             "dims": []
         },
         "fraction_of_external_power_coupled": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.900000,
+            "data": 0.9,
             "dims": []
         },
         "fuel_ion_density_profile": {
@@ -662,20 +662,20 @@
                 23.1433,
                 22.7816,
                 22.4255,
-                22.0750,
-                21.7300,
+                22.075,
+                21.73,
                 21.3903,
-                21.0560,
+                21.056,
                 20.7269,
                 20.4029,
-                20.0840,
+                20.084,
                 19.7701,
                 19.4611,
                 19.1569,
                 18.8575,
                 18.5628,
                 18.2726,
-                17.9870,
+                17.987,
                 17.7059,
                 17.5269,
                 12.1748,
@@ -708,14 +708,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.293290,
+            "data": 0.29329,
             "dims": []
         },
         "heavier_fuel_species_fraction": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.500000,
+            "data": 0.5,
             "dims": []
         },
         "impurity_charge_state": {
@@ -723,10 +723,10 @@
                 "units": "dimensionless"
             },
             "data": [
-                2.00000,
+                2.0,
                 7.99945,
                 17.8937,
-                45.7750,
+                45.775,
                 58.3781
             ],
             "dims": [
@@ -738,11 +738,11 @@
                 "units": "dimensionless"
             },
             "data": [
-                0.0600000,
-                0.00310000,
+                0.06,
+                0.0031,
                 0.0149206,
-                0.00000,
-                1.50000e-05
+                0.0,
+                1.5e-05
             ],
             "dims": [
                 "dim_species"
@@ -752,14 +752,14 @@
             "attrs": {
                 "units": "ampere"
             },
-            "data": 7.95918e+06,
+            "data": 7959180.0,
             "dims": []
         },
         "internal_flux": {
             "attrs": {
                 "units": "weber"
             },
-            "data": 11.5740,
+            "data": 11.574,
             "dims": []
         },
         "internal_inductance": {
@@ -773,7 +773,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.14450,
+            "data": 1.1445,
             "dims": []
         },
         "intrinsic_impurity_concentration": {
@@ -781,11 +781,11 @@
                 "units": "dimensionless"
             },
             "data": [
-                0.0600000,
-                0.00310000,
+                0.06,
+                0.0031,
                 NaN,
                 NaN,
-                1.50000e-05
+                1.5e-05
             ],
             "dims": [
                 "dim_species"
@@ -795,7 +795,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.308100,
+            "data": 0.3081,
             "dims": []
         },
         "invmu_0_dLedR": {
@@ -816,7 +816,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": -0.200000,
+            "data": -0.2,
             "dims": []
         },
         "ion_temp_profile": {
@@ -824,7 +824,7 @@
                 "units": "kiloelectron_volt"
             },
             "data": [
-                22.8170,
+                22.817,
                 22.7941,
                 22.7255,
                 22.6117,
@@ -843,21 +843,21 @@
                 17.6447,
                 17.0696,
                 16.4801,
-                15.8790,
+                15.879,
                 15.2692,
                 14.6533,
-                14.0340,
-                13.4140,
+                14.034,
+                13.414,
                 12.7956,
                 12.1828,
-                11.5780,
+                11.578,
                 11.0032,
-                10.4570,
+                10.457,
                 9.93791,
                 9.44457,
                 8.97573,
                 8.53015,
-                8.10670,
+                8.1067,
                 7.70427,
                 7.32181,
                 6.95834,
@@ -866,8 +866,8 @@
                 5.97266,
                 5.67616,
                 5.39439,
-                5.12660,
-                4.87210,
+                5.1266,
+                4.8721,
                 4.63024,
                 4.40039,
                 4.18194,
@@ -883,14 +883,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.00000,
+            "data": 1.0,
             "dims": []
         },
         "kappa_e0": {
             "attrs": {
                 "units": "watt / electron_volt ** 3.5 / meter"
             },
-            "data": 2600.00,
+            "data": 2600.0,
             "dims": []
         },
         "lambda_q": {
@@ -904,7 +904,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.00000,
+            "data": 1.0,
             "dims": []
         },
         "lambda_q_scaling": {
@@ -916,7 +916,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 4.30000,
+            "data": 4.3,
             "dims": []
         },
         "loop_voltage": {
@@ -930,14 +930,14 @@
             "attrs": {
                 "units": "tesla"
             },
-            "data": 12.2000,
+            "data": 12.2,
             "dims": []
         },
         "major_radius": {
             "attrs": {
                 "units": "meter"
             },
-            "data": 1.85000,
+            "data": 1.85,
             "dims": []
         },
         "max_flattop_duration": {
@@ -951,14 +951,14 @@
             "attrs": {
                 "units": "megawatt"
             },
-            "data": 0.00000,
+            "data": 0.0,
             "dims": []
         },
         "minimum_core_radiated_fraction": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.00000,
+            "data": 0.0,
             "dims": []
         },
         "minor_radius": {
@@ -979,7 +979,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.300000,
+            "data": 0.3,
             "dims": []
         },
         "neutron_power_flux_to_walls": {
@@ -1007,7 +1007,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 2.50000,
+            "data": 2.5,
             "dims": []
         },
         "nu_star": {
@@ -1021,7 +1021,7 @@
             "attrs": {
                 "units": "meter"
             },
-            "data": 30.0000,
+            "data": 30.0,
             "dims": []
         },
         "peak_electron_density": {
@@ -1056,14 +1056,14 @@
             "attrs": {
                 "units": "pascal"
             },
-            "data": 2.46892e+06,
+            "data": 2468920.0,
             "dims": []
         },
         "plasma_current": {
             "attrs": {
                 "units": "ampere"
             },
-            "data": 8.70000e+06,
+            "data": 8700000.0,
             "dims": []
         },
         "plasma_stored_energy": {
@@ -1091,14 +1091,14 @@
             "attrs": {
                 "units": "megawatt"
             },
-            "data": 25.5780,
+            "data": 25.578,
             "dims": []
         },
         "q_parallel": {
             "attrs": {
                 "units": "gigawatt / meter ** 2"
             },
-            "data": 11.4540,
+            "data": 11.454,
             "dims": []
         },
         "q_perp": {
@@ -1117,7 +1117,7 @@
         },
         "radas_version": {
             "attrs": {},
-            "data": "1!1.0.1",
+            "data": "1!2.0.0",
             "dims": []
         },
         "radiated_power_method": {
@@ -1129,7 +1129,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.00000,
+            "data": 1.0,
             "dims": []
         },
         "ratio_of_P_SOL_to_P_LH": {
@@ -1143,7 +1143,7 @@
             "attrs": {
                 "units": "second / meter ** 3"
             },
-            "data": 5.00000e+16,
+            "data": 5e+16,
             "dims": []
         },
         "resistive_flux": {
@@ -1158,13 +1158,13 @@
                 "units": "dimensionless"
             },
             "data": [
-                0.00000,
+                0.0,
                 0.0203666,
                 0.0407332,
                 0.0610998,
                 0.0814664,
                 0.101833,
-                0.122200,
+                0.1222,
                 0.142566,
                 0.162933,
                 0.183299,
@@ -1202,10 +1202,10 @@
                 0.835031,
                 0.855397,
                 0.875764,
-                0.896130,
+                0.89613,
                 0.916497,
                 0.936864,
-                0.957230,
+                0.95723,
                 0.977597,
                 0.997963
             ],
@@ -1231,7 +1231,7 @@
             "attrs": {
                 "units": "_1e19_per_cubic_metre"
             },
-            "data": 7.50000,
+            "data": 7.5,
             "dims": []
         },
         "separatrix_electron_temp": {
@@ -1252,14 +1252,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.540000,
+            "data": 0.54,
             "dims": []
         },
         "sheath_heat_transmission_factor": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 7.50000,
+            "data": 7.5,
             "dims": []
         },
         "spitzer_resistivity": {
@@ -1299,14 +1299,14 @@
             "attrs": {
                 "units": "1 / meter ** 2 / second"
             },
-            "data": 1.97070e+25,
+            "data": 1.9707e+25,
             "dims": []
         },
         "target_electron_temp": {
             "attrs": {
                 "units": "electron_volt"
             },
-            "data": 25.0000,
+            "data": 25.0,
             "dims": []
         },
         "target_q_parallel": {
@@ -1320,14 +1320,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 2.50000,
+            "data": 2.5,
             "dims": []
         },
         "toroidal_flux_expansion": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.697400,
+            "data": 0.6974,
             "dims": []
         },
         "total_flux_available_from_CS": {
@@ -1348,14 +1348,14 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.300000,
+            "data": 0.3,
             "dims": []
         },
         "triangularity_ratio_sep_to_psi95": {
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 1.80000,
+            "data": 1.8,
             "dims": []
         },
         "vertical_field_mutual_inductance": {
