@@ -2,6 +2,7 @@
 
 from typing import Any
 
+import numpy as np
 import xarray as xr
 
 from ...named_options import (
@@ -25,7 +26,7 @@ def make_impurity_concentration_array(
         species_list = [
             species_list,
         ]
-    if isinstance(concentrations_list, float | xr.DataArray):
+    if isinstance(concentrations_list, int | float | xr.DataArray):
         concentrations_list = [
             concentrations_list,
         ]
@@ -64,7 +65,10 @@ def extend_impurity_concentration_array(
         species = AtomicSpecies[species.capitalize()]
 
     if not isinstance(concentration, xr.DataArray):
-        concentration = xr.DataArray(concentration)
+        concentration = xr.DataArray(concentration if np.ndim(concentration) else float(concentration))
+    if concentration.dtype.kind in "iu":
+        # An integer array would truncate float concentrations written into it later
+        concentration = concentration.astype(float)
 
     if array.ndim == 0:
         # If the input array is empty, then just return the concentration instead of the input array

@@ -20,6 +20,7 @@ from .setup_unit_handling import (
     get_units,
     magnitude,
     magnitude_in_units,
+    scalar_in_units,
     ureg,
 )
 
@@ -42,6 +43,7 @@ __all__ = [
     "magnitude_in_default_units",
     "magnitude_in_units",
     "read_default_units_from_file",
+    "scalar_in_units",
     "set_default_units",
     "ureg",
     "wraps_ufunc",

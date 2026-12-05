@@ -22,7 +22,7 @@ Setting up a virtual environment and installing all dependencies required to dev
 .. code::
 
   >>> poetry install
-  >>> poetry run radas -d ./radas_dir -c radas_config.yaml
+  >>> poetry run radas
 
 If you are new to Poetry, we suggest that you at least read their brief introduction on `how to use this virtual environment <https://python-poetry.org/docs/basic-usage/#using-your-virtual-environment>`_.
 You can verify that everything worked as expected by following the :ref:`Getting Started <gettingstarted>` guide.
@@ -127,6 +127,20 @@ Running the entire test suit can be done via:
 .. code::
 
   >>> poetry run pytest
+
+CI additionally enforces a minimum test coverage (the percentage in :code:`.github/coverage_floor`, passed as :code:`--cov-fail-under` by :code:`.github/workflows/workflow_actions.yml`).
+The floor is set in CI only, so that running a subset of the tests locally does not fail on coverage.
+Set it to the measured coverage minus 3 percentage points, rounded down.
+
+Type Checking
+---------------
+
+We use `ty <https://docs.astral.sh/ty/>`_ for static type checking, configured in :code:`pyproject.toml`.
+It also runs as a pre-commit hook, or you can run it directly:
+
+.. code::
+
+  >>> poetry run ty check
 
 Adding a new Test
 -------------------
