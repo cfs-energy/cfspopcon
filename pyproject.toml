@@ -27,7 +27,7 @@ popcon_algorithms = 'cfspopcon.cli:write_algorithms_yaml'
 python = ">=3.12"
 
 # Synchronized with radas to ensure environment consistency
-radas = "^1!2.0.2"
+radas = { version = "^1!2.0.3", allow-prereleases = true }
 numpy = "^2.4.4"
 scipy = "^1.17.1"
 pandas = "^3.0.2"

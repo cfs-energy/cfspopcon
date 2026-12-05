@@ -2683,14 +2683,14 @@ cffi = {version = "*", markers = "implementation_name == \"pypy\""}
 
 [[package]]
 name = "radas"
-version = "1!2.0.2"
+version = "1!2.0.3"
 description = "Plasma radiated power calculated using OpenADAS"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "radas-1!2.0.2-py3-none-any.whl", hash = "sha256:29c4ba435c7a3e9f39e749391beccf30db65cbb315d113cf52018f4e9a158f32"},
-    {file = "radas-1!2.0.2.tar.gz", hash = "sha256:580cccd5eb1906421048dca7cc9bea7b8365399e3cb3b0aea039253c8ac06846"},
+    {file = "radas-1!2.0.3-py3-none-any.whl", hash = "sha256:6aba927c2bd83caca803fd9d3c892eed2bc26d570a4d5eae25e611ca5e0568a9"},
+    {file = "radas-1!2.0.3.tar.gz", hash = "sha256:9c93d18f19b1d81bfdc3fe160ceb5f0933eaead6166e35297d13de2ca351cdfb"},
 ]
 
 [package.dependencies]
@@ -3490,4 +3490,4 @@ viz = ["cartopy (>=0.24)", "matplotlib (>=3.10)", "nc-time-axis", "seaborn"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12"
-content-hash = "a3bbca8a65beb84b198c9a877f05f94cc35b297604b341cd9cbeecc10847921c"
+content-hash = "9119658f3863f3e0a24047876d26e181cb1574f6d3665bdd6f5e3ccc8bc51bfe"
