@@ -36,7 +36,7 @@ repos:
     hooks:
       - id: no-ai-attribution
         name: no AI attribution trailers in commit messages
-        entry: '(?i)(^co-authored-by: claude .*<noreply@anthropic\.com>|generated with \[claude code\])'
+        entry: '(?i)(^co-authored-by:.*@anthropic\.com|generated with \[?claude code\b)'
         language: pygrep
         stages: [commit-msg]
 -   repo: local

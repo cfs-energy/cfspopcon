@@ -26,7 +26,6 @@ the PR, say so in the AI tools used section. -->
 - [ ] Tests written for new features and for the edge cases they handle
 - [ ] `pre-commit run --all-files` is clean (`ruff check cfspopcon`, `ruff format`, `ty check`; the same checks run in CI)
 - [ ] Complexity within the ruff `C901` limit (`max-complexity` in `pyproject.toml`); any `# noqa: C901` is justified
-- [ ] `ty check` is clean
 - [ ] No Dependabot alerts left open by this PR, or the open ones are named below
 - [ ] Documentation written and/or updated (README, docs, docstrings, CHANGELOG)
 
