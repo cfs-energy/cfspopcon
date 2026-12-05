@@ -11,3 +11,4 @@ def test_deprecated_profile_form_requires_composite_algorithm():
 
     with pytest.warns(FutureWarning), pytest.raises(TypeError, match="CompositeAlgorithm"):
         handle_deprecated_arguments(input_parameters, algorithm, {}, {})
+    assert set(input_parameters) == {"density_profile_form", "temp_profile_form"}

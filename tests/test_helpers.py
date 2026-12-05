@@ -80,3 +80,10 @@ def test_impurity_array_helpers_accept_integer_concentrations():
     extended = extend_impurity_concentration_array(from_int, "xenon", 1)
     extended = extend_impurity_concentration_array(extended, "xenon", 0.5)
     assert float(extended.sel(dim_species=AtomicSpecies.Xenon)) == 0.5
+
+    from_int_array = make_impurity_concentration_array("tungsten", xr.DataArray([1, 2], dims="a"))
+    extended = extend_impurity_concentration_array(from_int_array, "tungsten", xr.DataArray([0.5, 0.5], dims="a"))
+    assert np.allclose(extended.sel(dim_species=AtomicSpecies.Tungsten), 0.5)
+
+    from_numpy = make_impurity_concentration_array(["tungsten"], [np.array([1e-3, 2e-3])])
+    assert from_numpy.shape == (1, 2)
