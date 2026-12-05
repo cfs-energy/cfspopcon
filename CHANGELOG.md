@@ -8,8 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- **radas config**: `radas_config.yaml` matches radas's default `config.yaml` (three `ne_tau` values: `0.5e16`, `0.5e17`, `0.5e18`; time evolution off by default) except that it keeps the finer 50 x 100 density and temperature grid. The package requirement is `radas ^1!2.0.2`. The SPARC_PRD regression reference changes only in the last printed digit of `edge_impurity_concentration` (relative change 4e-6) and in `radas_version`; AUG_SepOS is unchanged.
-- **CI**: the radas calculation runs on every CI run. Only the downloaded OpenADAS files (`radas_dir/data_files`) are cached, keyed on `radas_config.yaml`; the radas output is never stored, and each test job regenerates it. The `force_radas_rebuild` workflow input is removed.
+- **radas config**: `radas_config.yaml` is removed, and radas runs with its own default `config.yaml` (`radas` with no `-c`), which has the same 50 x 100 density and temperature grid and the same `ne_tau` values (`0.5e16`, `0.5e17`, `0.5e18` m^-3 s, given by radas in ms). The package requirement is `radas ^1!2.0.3`, with `allow-prereleases` set. The regression references change only in `radas_version`.
+- **CI**: the radas calculation runs on every CI run. Only the downloaded OpenADAS files (`radas_dir/data_files`) are cached, keyed on a hash of radas's default `config.yaml`; the radas output is never stored, and each test job regenerates it. The `force_radas_rebuild` workflow input is removed.
 - **CI**: workflows run with read-only token permissions by default, a dependency-review job runs on pull requests, and a weekly scheduled run re-resolves dependencies within the `pyproject.toml` ranges before testing.
 - **Type checking**: `ty` 1.x replaces `mypy` as a blocking pre-commit and CI check. ruff now also enforces a complexity limit (`C901`, `max-complexity = 15`).
 - **Coverage floor**: enforced in CI only, from the percentage in `.github/coverage_floor` (passed as `--cov-fail-under`), rather than in `pyproject.toml`, and raised from 82% to 84%.
