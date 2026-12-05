@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **CI**: workflows run with read-only token permissions by default, a dependency-review job runs on pull requests, and a weekly scheduled run re-resolves dependencies within the `pyproject.toml` ranges before testing.
 - **Type checking**: `ty` 1.x replaces `mypy` as a blocking pre-commit and CI check. ruff now also enforces a complexity limit (`C901`, `max-complexity = 15`).
 - **Coverage floor**: enforced in CI only, from the percentage in `.github/coverage_floor` (passed as `--cov-fail-under`), rather than in `pyproject.toml`, and raised from 82% to 84%.
+- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
+- **Point JSON files**: values are still rounded to 6 significant figures (7 when 6 figures would drop the fractional part), then written with ordinary JSON numbers. `25.0000` is now `25.0`.
 - `pint` is declared as `>=0.25.3,<0.27.0`.
 - `magnitude`, `magnitude_in_units` and `dimensionless_magnitude` are typed with overloads (DataArray in, DataArray out), so they type-check without suppressions. Behaviour is unchanged.
 - `handle_deprecated_arguments` raises a `TypeError` (previously an `AttributeError`) when deprecated profile-form inputs are combined with a plain `Algorithm`.
@@ -26,14 +28,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `scalar_in_units` in `cfspopcon.unit_handling`, which converts a size-1 quantity to a float in the given units.
 - Pull request template and `CODEOWNERS`. Dependabot no longer ignores `ty`, now that it is past 0.x.
 - A pre-commit hook rejecting AI-attribution trailers in commit messages.
-
-## 9.0.3 - 2026-12-04
-
-### Changed
-
-- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
-- **radas `1!2.0.2`**: require the current radas release.
-- **Point JSON files**: values are still rounded to 6 significant figures (7 when 6 figures would drop the fractional part), then written with ordinary JSON numbers. `25.0000` is now `25.0`.
 
 ## 9.0.2 - 2026-11-24
 
