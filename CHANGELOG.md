@@ -6,6 +6,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- **radas config**: `radas_config.yaml` matches radas's default `config.yaml` (three `ne_tau` values: `0.5e16`, `0.5e17`, `0.5e18`; time evolution off by default) except that it keeps the finer 50 x 100 density and temperature grid. The package requirement is `radas ^1!2.0.2`. The SPARC_PRD regression reference changes only in the last printed digit of `edge_impurity_concentration` (relative change 4e-6) and in `radas_version`; AUG_SepOS is unchanged.
+- **CI**: the radas calculation runs on every CI run. Only the downloaded OpenADAS files (`radas_dir/data_files`) are cached, keyed on `radas_config.yaml`; the radas output is never stored, and each test job regenerates it. The `force_radas_rebuild` workflow input is removed.
+- **CI**: workflows run with read-only token permissions by default, a dependency-review job runs on pull requests, and a weekly scheduled run re-resolves dependencies within the `pyproject.toml` ranges before testing.
+- **Type checking**: `ty` 1.x replaces `mypy` as a blocking pre-commit and CI check. ruff now also enforces a complexity limit (`C901`, `max-complexity = 15`).
+- **Coverage floor**: enforced in CI only, from the percentage in `.github/coverage_floor` (passed as `--cov-fail-under`), rather than in `pyproject.toml`, and raised from 82% to 84%.
+- `pint` is declared as `>=0.25.3,<0.27.0`.
+- `magnitude`, `magnitude_in_units` and `dimensionless_magnitude` are typed with overloads (DataArray in, DataArray out), so they type-check without suppressions. Behaviour is unchanged.
+- `handle_deprecated_arguments` raises a `TypeError` (previously an `AttributeError`) when deprecated profile-form inputs are combined with a plain `Algorithm`.
+
+### Fixed
+
+- Integer values are accepted for `ne_tau` and for impurity concentrations, and `ne_tau_rel_tolerance` is converted to dimensionless rather than to `ne_tau` units, so a dimensionless quantity now works and one carrying `ne_tau` units raises `DimensionalityError`.
+
+### Added
+
+- `scalar_in_units` in `cfspopcon.unit_handling`, which converts a size-1 quantity to a float in the given units.
+- Pull request template, `CODEOWNERS` and Dependabot configuration.
+- A pre-commit hook rejecting AI-attribution trailers in commit messages.
+
+## 9.0.3 - 2026-12-04
+
+### Changed
+
+- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
+- **radas `1!2.0.2`**: require the current radas release.
+- **Point JSON files**: values are still rounded to 6 significant figures (7 when 6 figures would drop the fractional part), then written with ordinary JSON numbers. `25.0000` is now `25.0`.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed
