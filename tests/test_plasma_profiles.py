@@ -244,3 +244,33 @@ def test_calc_peaked_profiles_jch_reports_volume_and_pedestal_peaking():
     np.testing.assert_allclose(
         magnitude_in_units(ion_temp_pedestal_peaking, ureg.dimensionless), ion_temp_mag[0] / ion_temp_mag[knee_index], rtol=1e-8
     )
+
+
+def test_calc_jch_profiles_solves_on_numpy_grid(monkeypatch):
+    # The nested root solves call the core integral hundreds of times per profile, so it must
+    # see a plain numpy grid rather than an xr.DataArray (issue #173).
+    from cfspopcon.formulas.plasma_profiles import jch_profiles
+
+    original = jch_profiles._calc_jch_core_integral
+    seen_types = set()
+
+    def spy(gradient, rho_core, rho_ped):
+        seen_types.add(type(rho_core))
+        return original(gradient, rho_core, rho_ped)
+
+    monkeypatch.setattr(jch_profiles, "_calc_jch_core_integral", spy)
+
+    rho, electron_density, *_ = calc_jch_profiles(
+        average_electron_density=10.0 * ureg.n19,
+        average_electron_temp=10.0 * ureg.keV,
+        average_ion_temp=9.0 * ureg.keV,
+        electron_density_peaking=1.5,
+        ion_density_peaking=1.4,
+        temperature_peaking=2.5,
+        dilution=0.9,
+    )
+
+    assert seen_types == {np.ndarray}
+    assert rho.dims == ("dim_rho",)
+    np.testing.assert_array_equal(rho["dim_rho"].values, rho.values)
+    assert len(np.asarray(magnitude_in_units(electron_density, ureg.n19))) == rho.size
