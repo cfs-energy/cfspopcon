@@ -159,6 +159,8 @@ def test_null_unit_number_is_kept(case_dir):
     assert coerced_float == 1.0
     assert isinstance(coerced_float, float)
 
+    assert _read({"atomic_data": "inf"}, case_dir)["atomic_data"] == float("inf")
+
     assert _read({"atomic_data": " true "}, case_dir)["atomic_data"] is True
     assert _read({"atomic_data": "FALSE"}, case_dir)["atomic_data"] is False
 

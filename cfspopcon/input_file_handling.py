@@ -214,21 +214,20 @@ def _coerce_literal(value: str) -> Any:
         value: one scalar from a case file or a ``read_case`` string override.
 
     Returns:
-        ``True`` or ``False``, an int when the text has neither ``"."`` nor ``"e"``,
-        a float when it does, or the original string.
+        ``True`` or ``False``, an int or float when the text reads as one, or the
+        original string.
     """
     lowered = value.strip().lower()
     if lowered in _TRUE:
         return True
     if lowered in _FALSE:
         return False
-    try:
-        number = float(value)
-    except ValueError:
-        return value
-    if any(marker in value.lower() for marker in (".", "e")):
-        return number
-    return int(number)
+    for number_type in (int, float):
+        try:
+            return number_type(value)
+        except ValueError:
+            continue
+    return value
 
 
 def _coerce_literals(value: Any) -> Any:
