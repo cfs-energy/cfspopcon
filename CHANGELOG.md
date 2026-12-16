@@ -21,11 +21,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Giving a value or a `read_case` override for a variable which the case also scans over in `grid` raises an error. The value was silently ignored.
+- `interp_to` in a point works for variables starting with any of the letters in `dim_`, such as `major_radius`, which raised a `KeyError`.
+- A number for `impurity_concentration` or `intrinsic_impurity_concentration` raises an error asking for a value for each species.
 - Integer values are accepted for `ne_tau` and for impurity concentrations, and `ne_tau_rel_tolerance` is converted to dimensionless rather than to `ne_tau` units, so a dimensionless quantity now works and one carrying `ne_tau` units raises `DimensionalityError`.
 
 ### Added
 
-- **Quantity strings in case files**: a case value, including a `read_case` string override, may be a magnitude in the variable's default units, a quantity string or fraction such as `1.85 m` or `4/3`, or a number on a variable whose default units are null. Grid `min` and `max` use the same rules and stay plain magnitudes until units are attached. `set_default_units` is unchanged, so reloading a NetCDF file still treats stored values as magnitudes.
+- **Quantity strings in case files**: a case value, including a `read_case` string override, may be a number or fraction in the variable's default units (`1.85` or `4/3`), a quantity string such as `1.85 m`, or a number on a variable whose default units are null. Grid `min` and `max` use the same rules and stay plain magnitudes until units are attached. The same applies to each species in `impurity_concentration` and `intrinsic_impurity_concentration`. On a variable with default units, a number with commas or spaces in it (`1,850 m` or `3 1/2 m`), a second number after the unit (`5 m 3`), a unit with no number or any other non-numeric value raises an error naming the variable. A warning lists the variables when some inputs with dimensions declare units and others rely on the default units. `yes`, `no`, `on` and `off` in an override are bools, as they are in the file. The limits and values in `points`, and in a plot style's `where`, may also be quantity strings (`max: 25 MW`) in place of a separate `units` entry. `radas_dir` and `radas_version` stay text, and an unquoted number for either raises an error. `set_default_units` is unchanged, so reloading a NetCDF file still treats stored values as magnitudes.
 - `scalar_in_units` in `cfspopcon.unit_handling`, which converts a size-1 quantity to a float in the given units.
 - Pull request template and `CODEOWNERS`. Dependabot no longer ignores `ty`, now that it is past 0.x.
 - A pre-commit hook rejecting AI-attribution trailers in commit messages.
