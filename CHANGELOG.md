@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed
+
+- **Hydrogen minority radiation**: a hydrogen minority (H, D or T, e.g. for RF heating) in `impurity_concentration` no longer adds its own $L_z$ (radas or analytic fit) on top of the $Z=1$ bremsstrahlung term in `calc_intrinsic_radiated_power_from_core`, which already counts every electron; it now radiates like the fuel and still dilutes it.
+- Docstrings: `calc_synchrotron_radiation` states the 80% wall reflectivity it uses, and `calc_f_shaping_for_qstar` says that it takes the areal elongation while the fit it implements is defined on $\kappa_{95}$.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed
