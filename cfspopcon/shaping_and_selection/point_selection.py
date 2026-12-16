@@ -7,7 +7,8 @@ from typing import cast
 import numpy as np
 import xarray as xr
 
-from ..unit_handling import Quantity, dimensionless_magnitude, magnitude_in_default_units
+from ..input_file_handling import read_quantity
+from ..unit_handling import Quantity, default_unit, dimensionless_magnitude, get_units, magnitude_in_default_units
 
 
 def find_values_at_nearest_point(dataset: xr.Dataset, point_params: dict) -> xr.Dataset:
@@ -30,8 +31,9 @@ def find_values_at_nearest_point(dataset: xr.Dataset, point_params: dict) -> xr.
                 f"Cannot interpolate to {dimension_name} since it is not in the dataset coordinates {dataset.coords}."
             )
 
-            value = Quantity(float(request["value"]), request.get("units", ""))
-            requested_coords[dimension_name] = magnitude_in_default_units(value, key=dimension_name.lstrip("dim_"))
+            variable_name = dimension_name.removeprefix("dim_")
+            value = read_quantity(variable_name, request["value"], request.get("units", ""), default_unit(variable_name) or "")
+            requested_coords[dimension_name] = magnitude_in_default_units(value, key=variable_name)
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -99,6 +101,8 @@ def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> dic
     }
     will find the maximum value of Q in the region with P_auxiliary_launched between 0 and 25MW, and with a Greenwald
     fraction up to 90%.
+
+    'units' applies to values written without any. A value can give its own instead, such as 'max': '25 MW'.
     """
     allowed_methods = ["minimize", "maximize", "nearest_to"]
 
@@ -114,8 +118,9 @@ def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> dic
     elif method[0] == "nearest_to":
         normalized_distance_squared = []
         for variable_name, request in point_params["nearest_to"].items():
-            value = Quantity(float(request["value"]), request.get("units", ""))
-            normalization = Quantity(float(request.get("norm", request["value"])), request.get("units", ""))
+            units, field_units = request.get("units", ""), get_units(dataset[variable_name]) or ""
+            value = read_quantity(variable_name, request["value"], units, field_units)
+            normalization = read_quantity(variable_name, request.get("norm", request["value"]), units, field_units)
             normalized_distance_squared.append(dimensionless_magnitude(((dataset[variable_name] - value) / normalization) ** 2))
 
         euclidean_distance = np.sqrt(xr.concat(xr.broadcast(*normalized_distance_squared), dim="dim_distance").sum(dim="dim_distance"))
@@ -172,8 +177,10 @@ def build_mask_from_dict(dataset: xr.Dataset, plot_params: dict) -> xr.DataArray
 
     for mask_key, mask_range in plot_params.get("where", dict()).items():
         mask_field = dataset[mask_key]
-        mask_min = Quantity(mask_range.get("min", -np.inf), mask_range.get("units", ""))
-        mask_max = Quantity(mask_range.get("max", +np.inf), mask_range.get("units", ""))
+        units, field_units = mask_range.get("units", ""), get_units(mask_field) or ""
+        unlimited = Quantity(np.inf, field_units)
+        mask_min = read_quantity(mask_key, mask_range.get("min", -unlimited), units, field_units)
+        mask_max = read_quantity(mask_key, mask_range.get("max", unlimited), units, field_units)
 
         mask = mask & ((mask_field > mask_min) & (mask_field < mask_max))
 

@@ -83,8 +83,9 @@ style: ``label`` (defaults to the point name), ``marker``, ``color`` and ``size`
 ``where``
 ====================
 
-A mapping of dataset variable to ``min`` / ``max`` bounds (with optional ``units``), hiding the
-regions outside every bound — used to mask the inaccessible parts of the operational space:
+A mapping of dataset variable to ``min`` / ``max`` bounds (with optional ``units``, or with the units
+in the bound, such as ``max: 25 MW``), hiding the regions outside every bound — used to mask the
+inaccessible parts of the operational space:
 
 .. code::
 
