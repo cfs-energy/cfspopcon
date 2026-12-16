@@ -24,7 +24,7 @@ def calc_fa_Sums_Na(inverse_aspect_ratio: Unitfull, coeffs: dict[str, np.ndarray
     """
     a = coeffs["a"]
     m = xr.DataArray(np.arange(1, 3), dims="dim_m")
-    sqrt_aspect_ratio = np.sqrt(inverse_aspect_ratio)
+    sqrt_aspect_ratio = inverse_aspect_ratio**0.5
 
     def func1(sqrt_eps: float) -> float:
         return float(np.sum(a[:2] * sqrt_eps**m))

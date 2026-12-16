@@ -19,6 +19,8 @@ def handle_deprecated_arguments(
             category=FutureWarning,
             stacklevel=1,
         )
+        if not isinstance(algorithm, CompositeAlgorithm):
+            raise TypeError(f"Deprecated profile form inputs can only be handled for a CompositeAlgorithm, not {type(algorithm).__name__}.")
 
         for key in ("density_profile_form", "temp_profile_form"):
             if key not in input_parameters:

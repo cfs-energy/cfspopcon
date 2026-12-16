@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- **radas config**: `radas_config.yaml` is removed, and radas runs with its own default `config.yaml` (`radas` with no `-c`), which has the same 50 x 100 density and temperature grid, species and years. Its `ne_tau` values are `1e15`, `1e16`, `0.5e17`, `1e17` and `1e18` m^-3 s (given by radas in ms) where `radas_config.yaml` had only `0.5e17`, which `reference_ne_tau` in the SPARC_PRD example still selects. The package requirement is `radas ^1!2.0.3`, with `allow-prereleases` set. The regression references change only in `radas_version`.
+- **CI**: the radas calculation runs on every CI run. Only the downloaded OpenADAS files (`radas_dir/data_files`) are cached, keyed on a hash of radas's default `config.yaml`; the radas output is never stored, and each test job regenerates it. The `force_radas_rebuild` workflow input is removed.
+- **CI**: workflows run with read-only token permissions by default, a dependency-review job runs on pull requests, and a weekly scheduled run re-resolves dependencies within the `pyproject.toml` ranges before testing.
+- **Type checking**: `ty` 1.x replaces `mypy` as a blocking pre-commit and CI check. ruff now also enforces a complexity limit (`C901`, `max-complexity = 15`).
+- **Coverage floor**: enforced in CI only, from the percentage in `.github/coverage_floor` (passed as `--cov-fail-under`), rather than in `pyproject.toml`, and raised from 82% to 84%.
+- **Python 3.15**: CI tests Python 3.12 through 3.15, and the classifiers declare that range.
+- **Point JSON files**: values are still rounded to 6 significant figures (7 when 6 figures would drop the fractional part), then written with ordinary JSON numbers. `25.0000` is now `25.0`.
+- `pint` is declared as `>=0.25.3,<0.27.0`.
+- `magnitude`, `magnitude_in_units` and `dimensionless_magnitude` are typed with overloads (DataArray in, DataArray out), so they type-check without suppressions. Behaviour is unchanged.
+- `handle_deprecated_arguments` raises a `TypeError` (previously an `AttributeError`) when deprecated profile-form inputs are combined with a plain `Algorithm`.
+
+### Fixed
+
+- Giving a value or a `read_case` override for a variable which the case also scans over in `grid` raises an error. The value was silently ignored.
+- `interp_to` in a point works for variables starting with any of the letters in `dim_`, such as `major_radius`, which raised a `KeyError`.
+- A number for `impurity_concentration` or `intrinsic_impurity_concentration` raises an error asking for a value for each species.
+- Integer values are accepted for `ne_tau` and for impurity concentrations, and `ne_tau_rel_tolerance` is converted to dimensionless rather than to `ne_tau` units, so a dimensionless quantity now works and one carrying `ne_tau` units raises `DimensionalityError`.
+
+### Added
+
+- **Quantity strings in case files**: a case value, including a `read_case` string override, may be a number or fraction in the variable's default units (`1.85` or `4/3`), a quantity string such as `1.85 m`, or a number on a variable whose default units are null. Grid `min` and `max` use the same rules and stay plain magnitudes until units are attached. The same applies to each species in `impurity_concentration` and `intrinsic_impurity_concentration`. On a variable with default units, a number with commas or spaces in it (`1,850 m` or `3 1/2 m`), a second number after the unit (`5 m 3`), a unit with no number or any other non-numeric value raises an error naming the variable. A warning lists the variables when some inputs with dimensions declare units and others rely on the default units. `yes`, `no`, `on` and `off` in an override are bools, as they are in the file. The limits and values in `points`, and in a plot style's `where`, may also be quantity strings (`max: 25 MW`) in place of a separate `units` entry. `radas_dir` and `radas_version` stay text, and an unquoted number for either raises an error. `set_default_units` is unchanged, so reloading a NetCDF file still treats stored values as magnitudes.
+- `scalar_in_units` in `cfspopcon.unit_handling`, which converts a size-1 quantity to a float in the given units.
+- Pull request template and `CODEOWNERS`. Dependabot no longer ignores `ty`, now that it is past 0.x.
+- A pre-commit hook rejecting AI-attribution trailers in commit messages.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed

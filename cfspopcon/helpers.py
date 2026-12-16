@@ -1,5 +1,6 @@
 """Constructors and helper functions."""
 
+from collections.abc import Mapping
 from typing import Any
 
 import xarray as xr
@@ -23,6 +24,8 @@ def convert_named_options(key: str, val: Any) -> Any:  # noqa: PLR0911
     elif key == "radiated_power_method":
         return RadiationMethod[val]
     elif key in ["impurity_concentration", "intrinsic_impurity_concentration"]:
+        if not isinstance(val, Mapping):
+            raise ValueError(f"{key!r} is {val!r}, but needs a concentration for each species, such as {{Tungsten: 1.5e-5}}.")
         return make_impurity_concentration_array(list(val.keys()), list(val.values()))
     elif key in ["core_impurity_species", "edge_impurity_species"]:
         return AtomicSpecies[val]

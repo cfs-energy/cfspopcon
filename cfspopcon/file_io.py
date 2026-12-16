@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import (
     Any,
     Literal,
-    Self,  # type:ignore[attr-defined,unused-ignore]
 )
 
 import numpy as np
@@ -45,7 +44,7 @@ def sanitize_variable(val: xr.DataArray, key: str, coord: bool = False) -> xr.Da
         try:
             if val.size == 1:
                 if not coord:
-                    val = get_name(val.item())  # type:ignore[assignment]
+                    return get_name(val.item())
                 else:
                     val = xr.DataArray([get_name(val.item())])
             else:
@@ -115,47 +114,32 @@ def read_dataset_from_netcdf(filepath: Path) -> xr.Dataset:
     return dataset
 
 
-# These following lines are needed to modify the representation of floats
-# in the JSON file. This is needed, because otherwise small errors in the
-# floats lead to a large, meaningless diff of the reference JSON files.
+def _round_float(value: float) -> float:
+    """Round to 6 significant figures.
 
-
-def _rounded_float_repr(x: float) -> str:
-    """Format to 6 significant figures, keeping the result a valid JSON number.
-
-    '#' keeps the decimal point, but a value whose integer part uses all 6 figures ends in a bare
-    trailing point (e.g. '732029.'), which json cannot read back; one more significant figure puts
-    a digit after the point instead.
+    A value whose 6-figure form has no digit after the decimal point (for example 732029.47,
+    which formats as ``732029.``) keeps one more figure, so the stored value is 732029.5 rather
+    than the integer 732029.
     """
-    formatted = f"{x:#.6g}"
-    return f"{x:#.7g}" if formatted.endswith(".") else formatted
+    formatted = f"{value:#.6g}"
+    if formatted.endswith("."):
+        formatted = f"{value:#.7g}"
+    return float(formatted)
 
 
-class _RoundingFloat(float):
-    """A modified version of the 'float' built-in, with a modified __repr__.
-
-    This is needed because `iterencode` directly uses `float.__repr__` in `floatstr`.
-
-    From: https://stackoverflow.com/questions/54370322/how-to-limit-the-number-of-float-digits-jsonencoder-produces
-    """
-
-    __repr__ = staticmethod(_rounded_float_repr)  # type:ignore[assignment,unused-ignore]
-
-
-class _ModifyJSONFloatRepr:
-    """A ContextManager to locally modify the representation of floats."""
-
-    def __enter__(self) -> Self:
-        """Change the float representation to fixed precision on entry."""
-        self.c_make_encoder = json.encoder.c_make_encoder  # type:ignore[attr-defined]
-        json.encoder.c_make_encoder = None  # type:ignore[attr-defined]
-        json.encoder.float = _RoundingFloat  # type:ignore[attr-defined]
-        return self
-
-    def __exit__(self, *args: Any) -> None:
-        """Change the float representation back to the default."""
-        json.encoder.c_make_encoder = self.c_make_encoder  # type:ignore[attr-defined]
-        json.encoder.float = float  # type:ignore[attr-defined]
+def _round_for_json(value: Any) -> Any:
+    """Round floats in a JSON-shaped tree so tiny numerical noise does not rewrite point files."""
+    if isinstance(value, dict):
+        return {key: _round_for_json(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [_round_for_json(item) for item in value]
+    if isinstance(value, bool) or value is None or isinstance(value, str | int):
+        return value
+    if isinstance(value, np.integer):
+        return int(value)
+    if isinstance(value, float | np.floating):
+        return _round_float(float(value))
+    return value
 
 
 def write_point_to_file(dataset: xr.Dataset, point_key: str, point_params: dict, output_dir: Path) -> None:
@@ -177,6 +161,5 @@ def write_point_to_file(dataset: xr.Dataset, point_key: str, point_params: dict,
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with _ModifyJSONFloatRepr():
-        with open(output_dir / f"{point_key}.json", "w") as file:
-            json.dump(point.to_dict(), file, indent=4, sort_keys=True)
+    with open(output_dir / f"{point_key}.json", "w") as file:
+        json.dump(_round_for_json(point.to_dict()), file, indent=4, sort_keys=True)

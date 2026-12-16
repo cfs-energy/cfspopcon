@@ -1,13 +1,14 @@
 """Routines to find the coordinates of the minimum or maximum value of a field."""
 
 import warnings
-from collections.abc import Sequence
+from collections.abc import Hashable, Sequence
+from typing import cast
 
 import numpy as np
 import xarray as xr
-from xarray.core.coordinates import DataArrayCoordinates
 
-from ..unit_handling import Quantity, dimensionless_magnitude, magnitude_in_default_units
+from ..input_file_handling import read_quantity
+from ..unit_handling import Quantity, default_unit, dimensionless_magnitude, get_units, magnitude_in_default_units
 
 
 def find_values_at_nearest_point(dataset: xr.Dataset, point_params: dict) -> xr.Dataset:
@@ -30,8 +31,9 @@ def find_values_at_nearest_point(dataset: xr.Dataset, point_params: dict) -> xr.
                 f"Cannot interpolate to {dimension_name} since it is not in the dataset coordinates {dataset.coords}."
             )
 
-            value = Quantity(float(request["value"]), request.get("units", ""))
-            requested_coords[dimension_name] = magnitude_in_default_units(value, key=dimension_name.lstrip("dim_"))
+            variable_name = dimension_name.removeprefix("dim_")
+            value = read_quantity(variable_name, request["value"], request.get("units", ""), default_unit(variable_name) or "")
+            requested_coords[dimension_name] = magnitude_in_default_units(value, key=variable_name)
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -49,7 +51,7 @@ def find_values_at_nearest_point(dataset: xr.Dataset, point_params: dict) -> xr.
         raise NotImplementedError(f"{method[0]} not recognized.")
 
 
-def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> DataArrayCoordinates:
+def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> dict[Hashable, xr.DataArray]:
     """Find the coordinates of a point which best fulfills the conditions defined by point params.
 
     The point parameters must have a 'minimize', 'maximize' or 'nearest_to' key.
@@ -99,6 +101,8 @@ def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> Dat
     }
     will find the maximum value of Q in the region with P_auxiliary_launched between 0 and 25MW, and with a Greenwald
     fraction up to 90%.
+
+    'units' applies to values written without any. A value can give its own instead, such as 'max': '25 MW'.
     """
     allowed_methods = ["minimize", "maximize", "nearest_to"]
 
@@ -114,11 +118,12 @@ def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> Dat
     elif method[0] == "nearest_to":
         normalized_distance_squared = []
         for variable_name, request in point_params["nearest_to"].items():
-            value = Quantity(float(request["value"]), request.get("units", ""))
-            normalization = Quantity(float(request.get("norm", request["value"])), request.get("units", ""))
+            units, field_units = request.get("units", ""), get_units(dataset[variable_name]) or ""
+            value = read_quantity(variable_name, request["value"], units, field_units)
+            normalization = read_quantity(variable_name, request.get("norm", request["value"]), units, field_units)
             normalized_distance_squared.append(dimensionless_magnitude(((dataset[variable_name] - value) / normalization) ** 2))
 
-        euclidean_distance = np.sqrt(xr.concat(xr.broadcast(*normalized_distance_squared), dim="dim_distance").sum(dim="dim_distance"))  # type:ignore[call-overload]
+        euclidean_distance = np.sqrt(xr.concat(xr.broadcast(*normalized_distance_squared), dim="dim_distance").sum(dim="dim_distance"))
         coords_of_point = find_coords_of_minimum(euclidean_distance, keep_dims=point_params.get("keep_dims", []), mask=mask)
 
         if "tolerance" in point_params:
@@ -131,7 +136,9 @@ def find_coords_of_nearest_point(dataset: xr.Dataset, point_params: dict) -> Dat
     return coords_of_point
 
 
-def find_coords_of_minimum(array: xr.DataArray, keep_dims: Sequence[str] = [], mask: xr.DataArray | None = None) -> DataArrayCoordinates:
+def find_coords_of_minimum(
+    array: xr.DataArray, keep_dims: Sequence[str] = [], mask: xr.DataArray | None = None
+) -> dict[Hashable, xr.DataArray]:
     """Find the coordinates the minimum value of array.
 
     These coordinates can be used to find the value of other arrays at the same point.
@@ -153,12 +160,13 @@ def find_coords_of_minimum(array: xr.DataArray, keep_dims: Sequence[str] = [], m
         masked_array = array.where(mask).fillna(large)
 
     along_dims = [dim for dim in masked_array.dims if dim not in keep_dims]
-    point_coords = masked_array.argmin(dim=along_dims)
+    # With a sequence of dims, argmin returns a dict of DataArrays which can be passed to isel (ty picks the wrong overload).
+    return cast("dict[Hashable, xr.DataArray]", masked_array.argmin(dim=along_dims))
 
-    return point_coords  # type:ignore[return-value]
 
-
-def find_coords_of_maximum(array: xr.DataArray, keep_dims: Sequence[str] = [], mask: xr.DataArray | None = None) -> DataArrayCoordinates:
+def find_coords_of_maximum(
+    array: xr.DataArray, keep_dims: Sequence[str] = [], mask: xr.DataArray | None = None
+) -> dict[Hashable, xr.DataArray]:
     """Find the coordinates of the maximum value of array."""
     return find_coords_of_minimum(-array, keep_dims=keep_dims, mask=mask)
 
@@ -169,8 +177,10 @@ def build_mask_from_dict(dataset: xr.Dataset, plot_params: dict) -> xr.DataArray
 
     for mask_key, mask_range in plot_params.get("where", dict()).items():
         mask_field = dataset[mask_key]
-        mask_min = Quantity(mask_range.get("min", -np.inf), mask_range.get("units", ""))
-        mask_max = Quantity(mask_range.get("max", +np.inf), mask_range.get("units", ""))
+        units, field_units = mask_range.get("units", ""), get_units(mask_field) or ""
+        unlimited = Quantity(np.inf, field_units)
+        mask_min = read_quantity(mask_key, mask_range.get("min", -unlimited), units, field_units)
+        mask_max = read_quantity(mask_key, mask_range.get("max", unlimited), units, field_units)
 
         mask = mask & ((mask_field > mask_min) & (mask_field < mask_max))
 
