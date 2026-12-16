@@ -40,7 +40,7 @@ def calc_synchrotron_radiation(
 
     Formula 15 in :cite:`stott_feasibility_2005`
 
-    For now this calculation assumes 90% wall reflectivity, consistent with stott_feasibility_2005.
+    This calculation uses a wall reflectivity of 80% (``Rw = 0.8`` below).
 
     This calculation also assumes profiles of the form n(r) = n[1 - (r/a)**2]**alpha_n and
     T(r) = Tedge + (T - Tedge)[1 - (r/a)**gamma_T]**alpha_T. For now, these are assumed as
