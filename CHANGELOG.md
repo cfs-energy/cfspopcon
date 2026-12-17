@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- **Faster `calc_jch_profiles`** (#173): the pedestal-peaking root solves and profile builders now run on a plain numpy grid, and the `dim_rho` coordinate is attached only to the returned grid. Profiles are bit-identical; a call is roughly 25x faster.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed

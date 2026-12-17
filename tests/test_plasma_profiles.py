@@ -1,3 +1,5 @@
+import time
+
 import numpy as np
 
 from cfspopcon.formulas.plasma_profiles.jch_profiles import calc_jch_pedestal_peaking, calc_jch_profiles
@@ -244,3 +246,55 @@ def test_calc_peaked_profiles_jch_reports_volume_and_pedestal_peaking():
     np.testing.assert_allclose(
         magnitude_in_units(ion_temp_pedestal_peaking, ureg.dimensionless), ion_temp_mag[0] / ion_temp_mag[knee_index], rtol=1e-8
     )
+
+
+JCH_REFERENCE_INPUTS = dict(
+    average_electron_density=10.0 * ureg.n19,
+    average_electron_temp=10.0 * ureg.keV,
+    average_ion_temp=9.0 * ureg.keV,
+    electron_density_peaking=1.5,
+    ion_density_peaking=1.4,
+    temperature_peaking=2.5,
+    dilution=0.9,
+)
+
+
+def test_calc_jch_profiles_matches_reference_values():
+    """calc_jch_profiles returns known reference values for rho and each profile at sampled grid points."""
+    rho, electron_density, fuel_ion_density, electron_temp, ion_temp = calc_jch_profiles(**JCH_REFERENCE_INPUTS)
+
+    assert rho.dims == ("dim_rho",)
+    np.testing.assert_array_equal(rho["dim_rho"].values, rho.values)
+
+    sample = [0, 10, 25, rho.size - 1]
+    expected = {
+        "rho": (rho, ureg.dimensionless, [0.0, 0.20652173913043476, 0.5163043478260869, 0.9979633401221996]),
+        "electron_density": (electron_density, ureg.n19, [15.000000000000112, 13.276725787998123, 11.055810227303855, 4.452453715554705]),
+        "fuel_ion_density": (fuel_ion_density, ureg.n19, [12.600000000000506, 11.40880487925121, 9.829797333945992, 4.152218049111114]),
+        "electron_temp": (electron_temp, ureg.keV, [24.999999999999996, 18.644940720913546, 12.008603465695785, 0.4560608376580779]),
+        "ion_temp": (ion_temp, ureg.keV, [22.5, 16.77983357855025, 10.80675599932603, 0.4296001301116953]),
+    }
+    for name, (profile, units, values) in expected.items():
+        np.testing.assert_allclose(np.asarray(magnitude_in_units(profile, units))[sample], values, rtol=1e-12, err_msg=name)
+
+
+def test_calc_jch_profiles_runtime_is_close_to_pedestal_peaking():
+    """calc_jch_profiles stays within a small factor of calc_jch_pedestal_peaking, which runs the same root solves."""
+
+    def fastest_of(func, kwargs, repeats=5):
+        func(**kwargs)
+        timings = []
+        for _ in range(repeats):
+            start = time.perf_counter()
+            func(**kwargs)
+            timings.append(time.perf_counter() - start)
+        return min(timings)
+
+    pedestal_peaking_inputs = {
+        key: JCH_REFERENCE_INPUTS[key]
+        for key in ("average_electron_temp", "average_ion_temp", "electron_density_peaking", "ion_density_peaking", "temperature_peaking")
+    }
+    profiles_time = fastest_of(calc_jch_profiles, JCH_REFERENCE_INPUTS)
+    pedestal_peaking_time = fastest_of(calc_jch_pedestal_peaking, pedestal_peaking_inputs)
+
+    assert profiles_time < 5.0 * pedestal_peaking_time

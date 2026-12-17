@@ -49,8 +49,11 @@ def calc_jch_profiles(
     electron_temp_peaking = ion_temp_peaking = temperature_peaking
 
     rho_ped = 1.0 - pedestal_width
+    # Keep the grid as a plain numpy array through the root solves and profile
+    # builders: the nested brentq calls evaluate the core integral hundreds of
+    # times, and xarray's per-operation overhead dominates on a DataArray grid.
+    # The dim_rho coordinate is attached only to the returned grid.
     rho = _build_profile_grid(n_points, rho_ped)
-    rho = xr.DataArray(rho, coords=dict(dim_rho=rho))
 
     rho_core = rho[rho <= rho_ped]
     edge_basis_1, edge_basis_2, edge_integral_1, edge_integral_2 = _calc_jch_edge_integrals(rho, rho_ped, pedestal_width)
@@ -147,7 +150,9 @@ def calc_jch_profiles(
         * ureg.keV
     )
 
-    return rho, electron_density_profile, fuel_ion_density_profile, electron_temp_profile, ion_temp_profile
+    rho_coord = xr.DataArray(rho, coords=dict(dim_rho=rho))
+
+    return rho_coord, electron_density_profile, fuel_ion_density_profile, electron_temp_profile, ion_temp_profile
 
 
 @declare_algorithm(
