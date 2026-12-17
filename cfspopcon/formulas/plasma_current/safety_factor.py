@@ -10,9 +10,12 @@ from ...unit_handling import Unitfull, ureg, wraps_ufunc
 def calc_f_shaping_for_qstar(inverse_aspect_ratio: Unitfull, areal_elongation: Unitfull, triangularity_psi95: Unitfull) -> Unitfull:
     """Calculate the shaping function.
 
-    Equation A11 from ITER Physics Basis Ch. 1. Eqn. A-11 :cite:`editors_iter_1999`
-    See following discussion for how this function is used.
-    q_95 = 5 * minor_radius^2 * magnetic_field_on_axis / (R * plasma_current) f_shaping
+    The shaping factor of the q_95 fit, equation A-11 of ITER Physics Basis Ch. 1 :cite:`editors_iter_1999`:
+    q_95 = 5 * minor_radius^2 * magnetic_field_on_axis / (R * plasma_current) * f_shaping, where the fit evaluates
+    f_shaping on the elongation and triangularity of the 95% flux surface.
+
+    This function takes the areal elongation in place of the 95% elongation (the triangularity is the 95% one), so
+    the q_star computed from it is not exactly the fit's q_95.
 
     Args:
         inverse_aspect_ratio: [~] :term:`glossary link<inverse_aspect_ratio>`

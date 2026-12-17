@@ -6,9 +6,12 @@ from ... import named_options
 from ...algorithm_class import declare_algorithm
 from ...helpers import get_item
 from ...unit_handling import Unitfull
+from ..atomic_data import AtomicData
 from .bremsstrahlung import calc_bremsstrahlung_radiation
 from .impurity_radiated_power import calc_impurity_radiated_power
 from .synchrotron import calc_synchrotron_radiation
+
+HYDROGEN_ISOTOPES = (named_options.AtomicSpecies.Hydrogen, named_options.AtomicSpecies.Deuterium, named_options.AtomicSpecies.Tritium)
 
 
 @declare_algorithm(return_keys=["P_radiation"])
@@ -76,5 +79,15 @@ def calc_intrinsic_radiated_power_from_core(
             plasma_volume=plasma_volume,
             atomic_data=get_item(atomic_data),
         )
+
+        # P_rad_bremsstrahlung_from_hydrogen is the Z=1 bremsstrahlung on n_e^2: it treats every electron as coming
+        # from a Z=1 ion, so it already covers a hydrogen minority (e.g. for RF heating). A minority placed in
+        # impurity_concentration would add its L_z on top of that, radiating more than the fuel it replaces, so the
+        # L_z of H, D and T is excluded and the minority radiates like the fuel. It still dilutes the fuel.
+        is_impurity = xr.DataArray(
+            [AtomicData.key_to_enum(species) not in HYDROGEN_ISOTOPES for species in P_rad_impurity.dim_species.values],
+            coords=dict(dim_species=P_rad_impurity.dim_species),
+        )
+        P_rad_impurity = P_rad_impurity.where(is_impurity, 0.0)
 
         return radiated_power_scalar * (P_rad_bremsstrahlung_from_hydrogen + P_rad_synchrotron + P_rad_impurity.sum(dim="dim_species"))
