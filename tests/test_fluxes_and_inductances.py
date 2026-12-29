@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 import xarray as xr
 from scipy import constants
 
@@ -89,7 +90,7 @@ def test_calc_vertical_magnetic_field():
     vertical_magnetic_field = calc_vertical_magnetic_field(
         0.3, 1.7, 0.3, 0.8, external_inductance, 1.85 * ureg.m, 8.7e6 * ureg.A, invmu_0_dLedR, vertical_magnetic_field_equation, coeffs
     )
-    np.testing.assert_allclose(umag(vertical_magnetic_field, ureg.tesla), 1.1286206938400316, rtol=1e-5, atol=0)
+    np.testing.assert_allclose(umag(vertical_magnetic_field, ureg.tesla), 1.1183760414373503, rtol=1e-5, atol=0)
 
 
 def test_calc_external_inductance():
@@ -102,7 +103,23 @@ def test_calc_invmu_0_dLedR():
     coeffs = SurfaceInductanceCoeffs.Barr
     external_inductance = calc_external_inductance(0.3, 1.7, 0.3, 1.85 * ureg.m, 0.8, coeffs)
     invmu_0_dLedR = calc_invmu_0_dLedR(0.3, 1.7, 0.3, 0.8, external_inductance, 1.85 * ureg.m, coeffs)
-    np.testing.assert_allclose(umag(invmu_0_dLedR, ureg.dimensionless), 2.1999405545602646, rtol=1e-5, atol=0)
+    np.testing.assert_allclose(umag(invmu_0_dLedR, ureg.dimensionless), 2.178155950496866, rtol=1e-5, atol=0)
+
+
+@pytest.mark.parametrize("coeffs", list(SurfaceInductanceCoeffs))
+def test_calc_invmu_0_dLedR_is_derivative_of_external_inductance(coeffs):
+    """Compare against a central difference of the external inductance, varying the major radius at fixed minor radius."""
+    minor_radius = 0.57 * ureg.m
+    major_radius = xr.DataArray([0.95, 1.85, 3.7], dims="dim_major_radius") * ureg.m
+    step = 1e-4 * ureg.m
+
+    def external_inductance(major_radius):
+        return calc_external_inductance(minor_radius / major_radius, 1.7, 0.3, major_radius, 0.8, coeffs)
+
+    dLedR = (external_inductance(major_radius + step) - external_inductance(major_radius - step)) / (2 * step)
+    invmu_0_dLedR = calc_invmu_0_dLedR(minor_radius / major_radius, 1.7, 0.3, 0.8, external_inductance(major_radius), major_radius, coeffs)
+
+    np.testing.assert_allclose(umag(invmu_0_dLedR, ureg.dimensionless), umag(dLedR / ureg.mu_0, ureg.dimensionless), rtol=1e-6, atol=0)
 
 
 def test_calc_fa():
@@ -159,13 +176,13 @@ def test_calc_fd_Sum_Nd():
 def test_calc_fg():
     coeffs = SurfaceInductanceCoeffs.Barr
     fg = calc_fg(0.3, 0.3, 0.8, coeffs=set_surface_inductance_coeffs(coeffs))
-    np.testing.assert_allclose(fg, -3.2891718339522056, rtol=1e-5, atol=0)
+    np.testing.assert_allclose(fg, -3.202213918611738, rtol=1e-5, atol=0)
 
 
 def test_calc_fg_Sum_Ce():
     coeffs = SurfaceInductanceCoeffs.Barr
     fg_Sum_Ce = calc_fg_Sum_Ce(0.3, coeffs=set_surface_inductance_coeffs(coeffs))
-    np.testing.assert_allclose(fg_Sum_Ce, 0.15044119670967493, rtol=1e-5, atol=0)
+    np.testing.assert_allclose(fg_Sum_Ce, 0.27466679005320294, rtol=1e-5, atol=0)
 
 
 def test_calc_fg_Sums_Na():

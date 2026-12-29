@@ -373,7 +373,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 0.0746028,
+            "data": 0.0746029,
             "dims": []
         },
         "edge_impurity_concentration_in_core": {
@@ -608,7 +608,7 @@
             "attrs": {
                 "units": "weber"
             },
-            "data": 34.6446,
+            "data": 34.7761,
             "dims": []
         },
         "fraction_of_P_SOL_to_divertor": {
@@ -802,7 +802,7 @@
             "attrs": {
                 "units": "dimensionless"
             },
-            "data": 2.16337,
+            "data": 2.13812,
             "dims": []
         },
         "ion_density_peaking": {
@@ -944,7 +944,7 @@
             "attrs": {
                 "units": "second"
             },
-            "data": 2.35375,
+            "data": 1.48330,
             "dims": []
         },
         "min_P_radiation": {
@@ -1084,7 +1084,7 @@
             "attrs": {
                 "units": "weber"
             },
-            "data": 12.6639,
+            "data": 12.5325,
             "dims": []
         },
         "power_crossing_separatrix": {
@@ -1117,7 +1117,7 @@
         },
         "radas_version": {
             "attrs": {},
-            "data": "1!1.0.1",
+            "data": "1!2.0.1",
             "dims": []
         },
         "radiated_power_method": {
@@ -1369,7 +1369,7 @@
             "attrs": {
                 "units": "tesla"
             },
-            "data": 1.14419,
+            "data": 1.13231,
             "dims": []
         },
         "vertical_magnetic_field_equation": {

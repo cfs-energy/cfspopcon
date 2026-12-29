@@ -148,6 +148,8 @@ def calc_fg_Sum_Ce(inverse_aspect_ratio: Unitfull, coeffs: dict[str, np.ndarray]
 
     A power-balance model for local helicity injection startup in a spherical tokamak :cite:`Barr_2018`
 
+    This is the derivative of ``calc_fa_Sum_Ne`` with respect to the inverse aspect ratio.
+
     Args:
         inverse_aspect_ratio: [~] :term:`glossary link<inverse_aspect_ratio>`
         coeffs: coefficients from set_surface_inductance_coefficients
@@ -159,7 +161,7 @@ def calc_fg_Sum_Ce(inverse_aspect_ratio: Unitfull, coeffs: dict[str, np.ndarray]
     m = np.arange(1, 5)
 
     def func(epsilon: float) -> float:
-        return float(np.sum(m / 2 * e * np.sqrt(epsilon) ** (m - 1)))
+        return float(np.sum(m / 2 * e * np.sqrt(epsilon) ** (m - 2)))
 
     return xr.apply_ufunc(func, dmag(inverse_aspect_ratio), vectorize=True)
 

@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Faster `calc_jch_profiles`** (#173): the pedestal-peaking root solves and profile builders now run on a plain numpy grid, and the `dim_rho` coordinate is attached only to the returned grid. Profiles are bit-identical; a call is roughly 25x faster.
 
+### Fixed
+
+- **`calc_invmu_0_dLedR` with the `Barr` surface inductance coefficients**: `calc_fg_Sum_Ce` used $\sqrt{\epsilon}^{\,m-1}$ instead of $\sqrt{\epsilon}^{\,m-2}$, so $\partial L_e / \partial R$ was not the derivative of `calc_external_inductance`. This changes `vertical_magnetic_field` (with the `Barr` equation), `poloidal_field_flux`, `flux_needed_from_CS_over_rampup` and `max_flattop_duration`; at the `SPARC_PRD` point the maximum flattop duration goes from 2.35 s to 1.48 s. The `Hirshman` coefficients are unaffected.
+
 ## 9.0.2 - 2026-11-24
 
 ### Changed
